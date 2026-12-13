@@ -67,7 +67,27 @@ button:disabled{opacity:.55;cursor:default;box-shadow:none}
 #touch.edit{z-index:150;pointer-events:auto;background:rgba(0,0,0,.5)}
 #touch.edit .tb{outline:2px dashed #ffd23a}.tb.sel{outline:3px solid #35e0ff!important}
 #tEdit{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:160;background:var(--panel);padding:10px 14px;border-radius:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:94vw;font-size:14px}
-body.mob #rank{top:78px}body.mob #spd{left:auto;right:14px;bottom:auto;top:196px;font-size:24px}body.mob #view{left:84px;right:auto;top:22px;bottom:auto}body.mob #nos{bottom:auto;top:96px}
+:root{--u:1;--cu:1;--tu:1}
+#rank{transform-origin:top left;transform:scale(var(--u))}
+#info{transform-origin:top center;transform:translateX(-50%) scale(var(--u))}
+#mm{transform-origin:top right;transform:scale(var(--u))}
+#spd{transform-origin:bottom left;transform:scale(var(--u))}
+#nos{transform-origin:bottom center;transform:translateX(-50%) scale(var(--u))}
+#view{transform-origin:bottom right;transform:scale(var(--u))}
+#dr{transform-origin:bottom center;transform:translateX(-50%) scale(var(--u))}
+#msg{transform-origin:center;transform:translateX(-50%) scale(var(--u))}
+#tEdit{transform-origin:top center;transform:translateX(-50%) scale(var(--u))}
+#lobby{padding-bottom:calc(24px * var(--u))!important}
+#lobby>div:first-child{transform-origin:top left;transform:scale(var(--u))}
+#lobScr{transform-origin:top right;transform:scale(var(--u))}
+#lobby>.row{transform-origin:bottom center;transform:scale(var(--u));width:calc(100% / var(--u));padding:0 12px;box-sizing:border-box}
+.ov .card{width:calc((100vw - 24px) / var(--cu));max-height:calc(92vh / var(--cu));transform-origin:center;transform:scale(var(--cu))}
+#shop .card{transform-origin:left center}
+.devbox{transform-origin:center;transform:scale(var(--cu))}
+body.mob #rank{top:calc(14px + 64px * var(--u))}
+body.mob #spd{left:auto;right:14px;bottom:auto;top:calc(14px + 184px * var(--u));font-size:24px;transform-origin:top right}
+body.mob #view{left:calc(14px + 68px * var(--tu));right:auto;top:calc(14px + 8px * var(--u));bottom:auto;transform-origin:top left}
+body.mob #nos{bottom:auto;top:calc(14px + 82px * var(--u));transform-origin:top center}
 #dev{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 28% 18%,rgba(255,61,129,.28),transparent 55%),radial-gradient(ellipse at 76% 82%,rgba(53,224,255,.25),transparent 55%),rgba(6,8,14,.92)}
 .devbox{text-align:center;padding:20px;max-width:780px;width:100%;box-sizing:border-box}
 .devt{font-size:clamp(22px,4.5vw,34px);font-weight:900;margin-bottom:22px;text-shadow:0 2px 14px rgba(255,150,60,.6)}
@@ -167,8 +187,30 @@ dg(new THREE.BoxGeometry(.34,.12,.04),0,-.5,-1.0,new THREE.MeshBasicMaterial({co
 const wT=new THREE.Group();wT.position.set(0,-.4,-.78);wT.rotation.x=-.95;dash.add(wT);wSpin=new THREE.Group();wT.add(wSpin);
 [new THREE.Mesh(new THREE.TorusGeometry(.23,.032,8,28),wm),new THREE.Mesh(new THREE.BoxGeometry(.44,.04,.03),wm),new THREE.Mesh(new THREE.BoxGeometry(.04,.22,.03),wm).translateY(-.11),new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.04),new THREE.MeshBasicMaterial({color:0xff3a2a})).translateY(.23)].forEach(o=>wSpin.add(o));
 camera.add(dash);
-function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
-addEventListener('resize',resize);resize();
+function getUIScale(){
+ const w=innerWidth,h=innerHeight;
+ return{
+  u:Math.max(.55,Math.min(1,Math.min(w/980,h/620))),
+  cu:Math.max(.62,Math.min(1,Math.min(w/540,h/600))),
+  tu:Math.max(.58,Math.min(1,Math.min(w/900,h/520)))
+ };
+}
+function applyUIScale(){
+ const{u,cu,tu}=getUIScale(),st=document.documentElement.style;
+ st.setProperty('--u',u.toFixed(3));
+ st.setProperty('--cu',cu.toFixed(3));
+ st.setProperty('--tu',tu.toFixed(3));
+}
+function resize(){
+ renderer.setSize(innerWidth,innerHeight);
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ applyUIScale();
+ if(typeof applyTouchLayout==='function'&&document.getElementById('tb_L'))applyTouchLayout();
+}
+addEventListener('resize',resize);
+addEventListener('orientationchange',()=>setTimeout(resize,150));
+resize();
 const $=id=>document.getElementById(id),wrap=a=>{while(a>Math.PI)a-=TAU;while(a<-Math.PI)a+=TAU;return a};
 const fmt=t=>{t=Math.max(0,t);return Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0')};
 const ix=i=>M.open?Math.max(0,Math.min(N-1,i)):((i%N)+N)%N;
@@ -248,8 +290,8 @@ const TB={L:{lab:'◀',sz:78,x:.10,y:.82,k:'L'},R:{lab:'▶',sz:78,x:.22,y:.82,k
 let editing=false,selB=null,dragId=null,mTap=0;
 function touchVis(b){const on=!!b&&save.device==='mobile';$('touch').style.display=on?'block':'none'}
 function applyDevice(){document.body.classList.toggle('mob',save.device==='mobile');applyTouchLayout()}
-function applyTouchLayout(){const m=save.mob;$('touch').style.opacity=m.op/100;
- for(const id in TB){const d=TB[id],el=$('tb_'+id),pp=m.pos[id]||{x:d.x,y:d.y},px=d.sz*(m.size/100)*(m.sc[id]||1);
+function applyTouchLayout(){const m=save.mob,ts=getUIScale().tu;$('touch').style.opacity=m.op/100;
+ for(const id in TB){const d=TB[id],el=$('tb_'+id),pp=m.pos[id]||{x:d.x,y:d.y},px=d.sz*(m.size/100)*(m.sc[id]||1)*ts;
   el.style.left=pp.x*100+'%';el.style.top=pp.y*100+'%';el.style.width=el.style.height=px+'px';el.style.fontSize=(id==='D'?px*.2:px*.42)+'px';
   el.style.display=(id==='F'&&save.opt.auto&&!editing)?'none':'flex';el.classList.toggle('sel',editing&&selB===id)}}
 function buildTouch(){const box=$('touch');
