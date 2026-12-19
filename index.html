@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>렌:드리프트 레이싱</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0f18'/><rect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23ff5a36' stroke-width='3'/><path d='M7 44 Q16 40 24 31' fill='none' stroke='%23556275' stroke-width='4' stroke-linecap='round'/><path d='M15 54 Q28 50 38 40' fill='none' stroke='%23556275' stroke-width='4' stroke-linecap='round'/><circle cx='14' cy='47' r='5.5' fill='%239aa6ba' opacity='.75'/><circle cx='18' cy='38' r='6' fill='%23dce6f5' opacity='.85'/><circle cx='28' cy='46' r='7.5' fill='%23ffffff' opacity='.92'/><circle cx='22' cy='51' r='5' fill='%23dce6f5' opacity='.82'/><path d='M25 41 L17 45 M34 45 L26 52' stroke='%23ffd23a' stroke-width='2.3' stroke-linecap='round'/><g transform='translate(36 27) rotate(-58)'><rect x='-13' y='-10.5' width='7' height='4' rx='1.5' fill='%23111'/><rect x='-13' y='6.5' width='7' height='4' rx='1.5' fill='%23111'/><rect x='6' y='-10.5' width='7' height='4' rx='1.5' fill='%23111' transform='rotate(22 9.5 -8.5)'/><rect x='6' y='6.5' width='7' height='4' rx='1.5' fill='%23111' transform='rotate(22 9.5 8.5)'/><rect x='-15' y='-9' width='3.5' height='18' rx='1' fill='%23181c24'/><rect x='-14' y='-8' width='29' height='16' rx='5' fill='%23ff5a36'/><rect x='-12' y='-1.8' width='26' height='3.6' fill='%23ffffff'/><rect x='-6' y='-5.8' width='13' height='11.6' rx='3' fill='%2314202e'/><rect x='13.5' y='-6.5' width='2' height='3.5' rx='1' fill='%23fff6c8'/><rect x='13.5' y='3' width='2' height='3.5' rx='1' fill='%23fff6c8'/></g></svg>">
-<meta name="claude:search" content="렌:드리프트 레이싱은 3D 드리프트 레이싱 게임입니다. 숲, 경기장, 운하, 금문교, 런던, 남산, F1 서킷, 놀이공원 등 여러 맵에서 타임어택, 봇 대결, 20인 레이스를 즐기고, 방 코드로 친구와 1대1 P2P 대결도 할 수 있어요. PC와 모바일 터치 조작을 지원해요.">
+<meta name="claude:search" content="렌:드리프트 레이싱은 3D 드리프트 레이싱 게임입니다. 숲, 경기장, 운하, 금문교, 런던, 남산, F1 서킷, 놀이공원 등 여러 맵에서 타임어택, 봇 대결, 20인 레이스를 즐기고, 방 코드로 친구들과 온라인 다인전 모드(P2P)도 즐길 수 있어요. PC와 모바일 터치 조작을 지원해요.">
 <style>
 :root{--panel:rgba(14,18,28,.82);--fg:#f2f5fa;--ac:#ff5a36;--mut:#9aa6ba}
 @media (prefers-color-scheme: dark){:root{--panel:rgba(8,10,16,.86)}}
@@ -122,7 +122,7 @@ textarea,input[type=text]{width:100%;box-sizing:border-box;background:#1c2230;co
 <div class="ov" id="lobby" style="background:none;pointer-events:none;align-items:flex-end;padding-bottom:30px;box-sizing:border-box">
  <div style="position:absolute;left:26px;top:20px"><h1 style="font-size:40px;margin:0;text-shadow:0 3px 12px #000">렌<span>:</span>드리프트 레이싱</h1><div class="help" style="margin-top:2px;font-size:15px">🏠 나의 차고지</div><div class="help" id="licNow" style="margin-top:2px;font-size:15px;color:#ffd23a"></div></div>
  <div class="b" id="lobScr" style="right:26px;top:20px;font-size:20px">🔩 0</div>
- <div class="row" style="pointer-events:auto"><button class="go" id="goSelect" style="font-size:24px;padding:14px 56px">🏁 게임 시작</button><button class="go" id="goShop" style="background:#27303f">🔧 카트 디자인</button><button class="go" id="goQuest" style="background:#27303f">📅 일일 퀘스트<span id="qDot"></span></button><button class="go" id="goLic" style="background:#27303f">🎫 라이선스</button><button class="go" id="goNet" style="background:#27303f">🌐 온라인 1대1</button><button class="go" id="goSet" style="background:#27303f">⚙️ 설정</button></div></div>
+ <div class="row" style="pointer-events:auto"><button class="go" id="goSelect" style="font-size:24px;padding:14px 56px">🏁 게임 시작</button><button class="go" id="goShop" style="background:#27303f">🔧 카트 디자인</button><button class="go" id="goQuest" style="background:#27303f">📅 일일 퀘스트<span id="qDot"></span></button><button class="go" id="goLic" style="background:#27303f">🎫 라이선스</button><button class="go" id="goNet" style="background:#27303f">🌐 온라인 다인전 모드</button><button class="go" id="goNews" style="background:#27303f">📰 뉴스<span id="nDot"></span></button><button class="go" id="goSet" style="background:#27303f">⚙️ 설정</button><button class="go" id="goPortal" style="background:linear-gradient(135deg,#b57b18,#e9c15a);color:#140d02">🦅 벌즈 공식 포털</button></div></div>
 <div class="ov hide" id="menu"><div class="card">
  <h1>렌<span>:</span>드리프트 레이싱</h1>
  <h3>맵</h3><div class="row" id="maps"></div>
@@ -133,6 +133,13 @@ textarea,input[type=text]{width:100%;box-sizing:border-box;background:#1c2230;co
 </div></div>
 <div class="ov hide" id="net"><div class="card" style="max-width:540px"><h1 style="font-size:26px">🌐 온라인 1대1</h1><div class="help" id="netSub" style="margin-top:4px">친구와 방 코드로 만나 1대1로 달려요 (P2P)</div><div id="netBody"></div><button class="go" id="netClose">닫기</button></div></div>
 <div class="ov hide" id="quest"><div class="card" style="max-width:480px"><h1 style="font-size:26px">📅 일일 퀘스트</h1><div class="help" id="qTime" style="margin-top:4px"></div><div id="qList"></div><button class="go" id="qClose">닫기</button></div></div>
+<div class="ov hide" id="news"><div class="card" style="max-width:520px"><h1 style="font-size:26px">📰 업데이트 뉴스</h1><div class="help" style="margin-top:4px;color:#ffd23a;font-weight:700">v1.1 서부의 무법자 협곡 &amp; 몸싸움 정밀화 패치</div>
+ <div class="qrow"><div class="qi"><b>🤠 신규 맵 「서부의 무법자 협곡」 출시</b><div class="help" style="margin:4px 0 0">붉은 사막과 서부 무법자 마을, 협곡 철교 점프대, 붉은 바위 터널이 어우러진 2랩 신규 코스가 추가되었어요! 온라인 다인전 모드에서도 바로 플레이할 수 있어요.</div></div></div>
+ <div class="qrow"><div class="qi"><b>💥 차량 몸싸움 충돌 판정 정밀 개선</b><div class="help" style="margin:4px 0 0">차량끼리 닿아도 뚫고 지나가던 현상을 수정하고, 실제 차체 크기에 딱 맞춘 정밀 회전 충돌(OBB) 판정으로 개선했어요.</div></div></div>
+ <div class="qrow"><div class="qi"><b>🌐 「온라인 다인전 모드」 명칭 개편</b><div class="help" style="margin:4px 0 0">최대 8명이 함께 달리는 P2P 멀티플레이의 이름을 「온라인 다인전 모드」로 변경했어요.</div></div></div>
+ <div class="qrow"><div class="qi"><b>🦅 벌즈 공식 포털 바로가기 연동</b><div class="help" style="margin:4px 0 0">로비에서 클릭 한 번으로 Birds 공식 포털(birds.games)로 이동할 수 있어요.</div></div></div>
+ <div class="qrow"><div class="qi"><b>🛣️ 터널 구간 시야 방해 오브젝트 제거</b><div class="help" style="margin:4px 0 0">서부의 무법자 협곡 터널의 구형 바위와 빌리지 터널에 겹쳐 생성되던 언덕을 제거해 주행 시야를 깔끔하게 다듬었어요.</div></div></div>
+ <button class="go" id="newsClose">닫기</button></div></div>
 <div class="ov hide" id="lic"><div class="card" style="max-width:540px"><h1 style="font-size:26px">🎫 라이선스</h1><div class="help" style="margin-top:4px">이전 라이선스를 취득해야 다음 라이선스에 도전할 수 있어요. 혼자 달리는 타임어택으로 진행돼요!</div><div id="licList"></div><button class="go" id="licClose">닫기</button></div></div>
 <div class="ov hide" id="settings"><div class="card" style="max-width:420px">
  <h1 style="font-size:26px">⚙️ 설정</h1>
@@ -169,7 +176,8 @@ const MAPS={
  village:{n:'🏘️ 빌리지 터널',sky:0x8ec5ff,gr:0x6fbf5a,W:24,N:1200,laps:2,village:true,mk:villagePts},
  harbor:{n:'⚓ 부두',sky:0xa8cde6,gr:0x74777d,W:22,N:1500,open:true,harbor:true,mk:harborPts},
  mine:{n:'⛏️ 광산 동굴',sky:0x050608,gr:0x222222,W:20,N:1100,laps:2,mine:true,mk:minePts},
- london:{n:'🔔 런던 빅벤',sky:0xb9c6d4,gr:0x6f7075,W:22,N:1300,open:true,mk:londonPts}
+ london:{n:'🔔 런던 빅벤',sky:0xb9c6d4,gr:0x6f7075,W:22,N:1300,open:true,mk:londonPts},
+ canyon:{n:'🤠 서부의 무법자 협곡',sky:0xe89b62,gr:0xc76b3c,W:22,N:1200,laps:2,canyon:true,mk:canyonPts}
 };
 const STY=[
  {n:'미라',t:'드리프트왕',col:0xff3d81,look:8,gain:3.2,top:.97,cau:.28,dr:.05,a:2,b:3,bo:.5,acc:1,drm:1.08,err:.5},
@@ -235,7 +243,11 @@ save.mob={size:100,op:90,...(save.mob||{})};save.mob.pos=save.mob.pos||{};save.m
 const persist=()=>{try{localStorage.setItem('ren-drift-save',JSON.stringify(save))}catch(e){}};
 const pcur=()=>PAINTS.find(p=>p[0]===save.paint)||PAINTS[0],pcol=()=>pcur()[2],pmetal=()=>pcur()[4]==='m';
 let shopOpen=false,inShop=false,garage=null,lobT=0,shopScene=null,pcar=null,shopTab='paint',mmS=null,mmT={k:1,ox:0,oz:0},rkT=0;
-function updateScr(){$('scr').textContent='🔩 보유 나사: '+save.screws;$('lobScr').textContent='🔩 '+save.screws;qDotUpd();licNowUpd()}
+const NEWS_VER='1.1';
+function nDotUpd(){const e=$('nDot');if(e)e.textContent=save.newsVer===NEWS_VER?'':' 🔴'}
+function openNews(){save.newsVer=NEWS_VER;persist();nDotUpd();$('lobby').classList.add('hide');$('news').classList.remove('hide')}
+function closeNews(){$('news').classList.add('hide');$('lobby').classList.remove('hide');updateScr()}
+function updateScr(){$('scr').textContent='🔩 보유 나사: '+save.screws;$('lobScr').textContent='🔩 '+save.screws;qDotUpd();licNowUpd();nDotUpd()}
 let pv={paint:'blue',skin:'basic',wheel:'auto'};
 function refreshPreview(){if(!garage)return;const ry=pcar?pcar.rotation.y:0;if(pcar)garage.remove(pcar);const q=PAINTS.find(z=>z[0]===pv.paint)||PAINTS[0];pcar=makeCar(q[2],null,pv.skin,q[4]==='m',pv.wheel);pcar.rotation.y=ry;pcar.position.y=.33;garage.add(pcar);applyShadows(garage)}
 function buildGarage(){
@@ -445,7 +457,7 @@ function openSettings(){$('lobby').classList.add('hide');$('settings').classList
 function closeSettings(){$('settings').classList.add('hide');$('lobby').classList.remove('hide')}
 function toggleOpt(k){save.opt[k]=!save.opt[k];persist();if(k==='shadow')applyShadowOpt();if(k==='auto')applyTouchLayout();renderSettings()}
 function showLobby(){state='menu';licTest=null;touchVis(false);shopOpen=true;inShop=false;buildGarage();pv={paint:save.paint,skin:save.skin,wheel:save.wheel};refreshPreview();camera.fov=45;camera.updateProjectionMatrix();
- ['menu','shop','end','hud','settings','quest','lic','net'].forEach(k=>$(k).classList.add('hide'));$('lobby').classList.remove('hide');updateScr()}
+ ['menu','shop','end','hud','settings','quest','lic','net','news'].forEach(k=>$(k).classList.add('hide'));$('lobby').classList.remove('hide');updateScr()}
 function toSelect(){shopOpen=false;inShop=false;$('lobby').classList.add('hide');$('menu').classList.remove('hide');camera.fov=70;camera.updateProjectionMatrix();updateScr()}
 function openShop(){inShop=true;pv={paint:save.paint,skin:save.skin,wheel:save.wheel};refreshPreview();camera.fov=42;camera.updateProjectionMatrix();$('lobby').classList.add('hide');$('shop').classList.remove('hide');renderShop()}
 function closeShop(){inShop=false;pv={paint:save.paint,skin:save.skin,wheel:save.wheel};refreshPreview();$('shop').classList.add('hide');$('lobby').classList.remove('hide');camera.fov=45;camera.updateProjectionMatrix();updateScr()}
@@ -512,8 +524,10 @@ function walls0(){
   for(const sd of[-1,1]){const o=sd*(W/2+.5);ribbonT(o,o,0,2.2,tt,8);ribbon(o,o+sd*.9,2.2,2.2,0,0x1a1a1a)}return}
  if(curKey==='park'){const cd=cv(64,32,g=>{const cc=['#ff5a7a','#ffffff','#4fb8ff','#ffffff','#ffd23a','#ffffff'];for(let k=0;k<6;k++){g.fillStyle=cc[k];g.fillRect(k*(64/6),0,64/6+1,32)}});cd.wrapS=cd.wrapT=THREE.RepeatWrapping;
   for(const sd of[-1,1]){const o=sd*(W/2+.4);ribbonT(o,o,0,1.5,cd,6);ribbon(o,o+sd*.7,1.5,1.5,0,0xfff0f5);ribbon(o+sd*.7,o+sd*.7,0,1.5,0,0xf5d0e0)}return}
- if(curKey==='village'){const ch=cv(128,64,g=>{g.fillStyle='#d8282b';g.fillRect(0,0,128,64);g.strokeStyle='#fff';g.lineWidth=12;g.lineCap='round';g.lineJoin='round';for(const x of[12,72]){g.beginPath();g.moveTo(x,8);g.lineTo(x+36,32);g.lineTo(x,56);g.stroke()}});ch.wrapS=ch.wrapT=THREE.RepeatWrapping;
+if(curKey==='village'){const ch=cv(128,64,g=>{g.fillStyle='#d8282b';g.fillRect(0,0,128,64);g.strokeStyle='#fff';g.lineWidth=12;g.lineCap='round';g.lineJoin='round';for(const x of[12,72]){g.beginPath();g.moveTo(x,8);g.lineTo(x+36,32);g.lineTo(x,56);g.stroke()}});ch.wrapS=ch.wrapT=THREE.RepeatWrapping;
   for(const sd of[-1,1]){const o=sd*(W/2+.4);ribbonT(o,o,0,1.4,ch,sd>0?9:-9);ribbon(o,o+sd*.6,1.4,1.4,0,0xf2f2f2);ribbon(o+sd*.6,o+sd*.6,0,1.4,0,0xcfcfcf)}return}
+ if(curKey==='canyon'){const wd=cv(128,64,g=>{g.fillStyle='#5c3a21';g.fillRect(0,0,128,64);g.fillStyle='#7c5130';g.fillRect(0,8,128,14);g.fillRect(0,36,128,14);g.fillStyle='#3d2412';for(let x=0;x<128;x+=32)g.fillRect(x,0,8,64);g.fillStyle='#d4a059';g.fillRect(0,22,128,2);g.fillRect(0,50,128,2)});wd.wrapS=wd.wrapT=THREE.RepeatWrapping;
+  for(const sd of[-1,1]){const o=sd*(W/2+.4);ribbonT(o,o,0,1.45,wd,8);ribbon(o,o+sd*.55,1.45,1.45,0,0x6e4729);ribbon(o+sd*.55,o+sd*.55,0,1.45,0,0x4a2e1a)}return}
  const cs=i=>i%16<8?0xb9bcc2:0xa5a9b0;
  for(const sd of[-1,1]){const o=sd*(W/2+.35);
   ribbon(o,o+sd*.2,0,.5,cs);ribbon(o+sd*.2,o+sd*.3,.5,1.15,i=>i%24<12?0xd23a2e:0xf2f2f2);
@@ -536,7 +550,7 @@ function signs(){
  const T={L:mkT('L'),R:mkT('R'),U:mkT('U')},pm=new THREE.MeshLambertMaterial({color:0x777c85});let last=-99,cnt=0;
  for(let i=40;i<N-40&&cnt<45;i+=3){
   const t=wrap(D(i+28)-D(i)),j=ix(i-30);
-  if(Math.abs(t)>1.05&&i-last>70&&Math.abs(wrap(D(i)-D(i-10)))<.35&&!inGap(j)&&!(curKey==='london'&&j>=LK.a0-5&&j<=LK.a1)&&!(curKey==='namsan'&&j>=LK.t0-5&&j<=LK.t1)){
+  if(Math.abs(t)>1.05&&i-last>70&&Math.abs(wrap(D(i)-D(i-10)))<.35&&!inGap(j)&&!(curKey==='london'&&j>=LK.a0-5&&j<=LK.a1)&&!(curKey==='namsan'&&j>=LK.t0-5&&j<=LK.t1)&&!(curKey==='canyon'&&j>=LK.t0-5&&j<=LK.t1)){
    last=i;cnt++;const th=D(j),p=pts[j],off=W/2+3.2,x=p.x-Math.sin(th)*off,z=p.z+Math.cos(th)*off,y=hy[j]||0,type=Math.abs(t)>2.3?'U':t<0?'L':'R';
    const pl=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,3.4,6),pm);pl.position.set(x,y+1.7,z);scene.add(pl);
    const g=new THREE.Group();g.position.set(x,y+3.8,z);g.rotation.y=Math.atan2(-Math.cos(th),-Math.sin(th));
@@ -647,15 +661,15 @@ function applyShadows(sc){(sc||scene).traverse(o=>{if(o.isMesh){const t=o.geomet
 function build(key){build0(key);applyShadows();buildMini();applyQuality()}
 function build0(key){
  M=MAPS[key];W=M.W;N=M.N;curKey=key;NIGHT=(key==='harbor'||key==='downtown')&&Math.random()<.5;HL=NIGHT||key==='mine';L=(M.open||key==='space')?1:(M.laps||3);obs=[];evs=[];spin=[];gapA=gapB=-1;gaps=[];stRing=null;parkA=null;BR=null;ribSkip=[];scene=new THREE.Scene();scene.background=new THREE.Color((key==='harbor'||key==='downtown')?(NIGHT?0x0b1230:0xa8cde6):M.sky);
- scene.fog=key==='space'?null:key==='mine'?new THREE.Fog(0x050608,25,220):(key==='harbor'||key==='downtown')?new THREE.Fog(NIGHT?0x0b1230:0xa8cde6,key==='downtown'?250:300,key==='downtown'?1100:1500):key==='village'?new THREE.Fog(0xcfe6ff,260,1100):key==='namsan'?new THREE.Fog(0xbfdcff,350,1700):key==='f1'?new THREE.Fog(0xcfe4ff,300,1300):key==='park'?new THREE.Fog(0xcfe9ff,300,1300):(key==='golden'?new THREE.Fog(M.sky,260,1300):key==='london'?new THREE.Fog(M.sky,250,1500):key==='forest'?new THREE.Fog(M.sky,220,1050):new THREE.Fog(M.sky,150,520));
- scene.add(new THREE.HemisphereLight(key==='mine'?0x8a6a4a:0xffffff,0x556655,key==='mine'?.4:NIGHT?.25:.6));const dl=new THREE.DirectionalLight(key==='golden'?0xffd6a8:NIGHT?0x8fa6ff:0xffffff,key==='mine'?0:NIGHT?.45:1.05);sunL=dl;sunOff=[80,150,50];wfTex=null;dl.position.set(80,150,50);dl.castShadow=key!=='mine'&&save.opt.shadow;dl.shadow.mapSize.set(2048,2048);const shc=dl.shadow.camera;shc.left=-150;shc.right=150;shc.top=150;shc.bottom=-150;shc.near=1;shc.far=900;dl.shadow.bias=-.0005;dl.shadow.normalBias=.5;scene.add(dl,dl.target);scene.add(camera);if(HL){hl=new THREE.SpotLight(0xfff0d0,key==='mine'?3.2:2.2,key==='mine'?170:150,.5,.6,1);scene.add(hl,hl.target)}else hl=null;
+ scene.fog=key==='space'?null:key==='mine'?new THREE.Fog(0x050608,25,220):(key==='harbor'||key==='downtown')?new THREE.Fog(NIGHT?0x0b1230:0xa8cde6,key==='downtown'?250:300,key==='downtown'?1100:1500):key==='village'?new THREE.Fog(0xcfe6ff,260,1100):key==='namsan'?new THREE.Fog(0xbfdcff,350,1700):key==='f1'?new THREE.Fog(0xcfe4ff,300,1300):key==='park'?new THREE.Fog(0xcfe9ff,300,1300):key==='canyon'?new THREE.Fog(0xe8a46c,260,1280):(key==='golden'?new THREE.Fog(M.sky,260,1300):key==='london'?new THREE.Fog(M.sky,250,1500):key==='forest'?new THREE.Fog(M.sky,220,1050):new THREE.Fog(M.sky,150,520));
+ scene.add(new THREE.HemisphereLight(key==='mine'?0x8a6a4a:key==='canyon'?0xffe2be:0xffffff,key==='canyon'?0x7a3e22:0x556655,key==='mine'?.4:NIGHT?.25:.65));const dl=new THREE.DirectionalLight((key==='golden'||key==='canyon')?0xffcfa0:NIGHT?0x8fa6ff:0xffffff,key==='mine'?0:NIGHT?.45:1.05);sunL=dl;sunOff=[80,150,50];wfTex=null;dl.position.set(80,150,50);dl.castShadow=key!=='mine'&&save.opt.shadow;dl.shadow.mapSize.set(2048,2048);const shc=dl.shadow.camera;shc.left=-150;shc.right=150;shc.top=150;shc.bottom=-150;shc.near=1;shc.far=900;dl.shadow.bias=-.0005;dl.shadow.normalBias=.5;scene.add(dl,dl.target);scene.add(camera);if(HL){hl=new THREE.SpotLight(0xfff0d0,key==='mine'?3.2:2.2,key==='mine'?170:150,.5,.6,1);scene.add(hl,hl.target)}else hl=null;
  const gp=new THREE.Mesh(new THREE.PlaneGeometry(key==='golden'?6000:2400,key==='golden'?6000:2400),new THREE.MeshLambertMaterial({color:key==='golden'?0x2a6f9e:M.gr}));gp.rotation.x=-Math.PI/2;gp.position.y=key==='golden'?-26:0;gp.visible=key!=='space'&&key!=='harbor'&&key!=='mine';gnd=gp;scene.add(gp);
  const cp=M.mk?M.mk():M.gen?Array.from({length:40},(_,i)=>M.gen(i/40*TAU)):M.pts;
  const cur=new THREE.CatmullRomCurve3(cp.map(p=>new THREE.Vector3(p[0]*(M.sc||1),0,p[1]*(M.sc||1))),!M.open,'catmullrom',.5);
- pts=M.open?cur.getSpacedPoints(N-1):cur.getSpacedPoints(N).slice(0,N);sp=cur.getLength()/N;hy=new Array(N).fill(0);if(key==='space')spaceH();if(key==='london')londonH();if(key==='harbor')harborH();if(key==='mine')mineH();if(key==='village')villageH();if(key==='namsan')namsanH();if(key==='park')parkH();if(key==='downtown')downtownH();
- ribbon(-W/2-1.2,W/2+1.2,.04,.04,i=>i%6<3?0xdd2a22:0xf2f2f2);
- ribbon(-W/2,W/2,.07,.07,i=>i%24<12?0x34373d:0x3b3e45);
- ribbon(-.15,.15,.09,.09,i=>i%10<5?0xf5f5f5:0x373a40);
+ pts=M.open?cur.getSpacedPoints(N-1):cur.getSpacedPoints(N).slice(0,N);sp=cur.getLength()/N;hy=new Array(N).fill(0);if(key==='space')spaceH();if(key==='london')londonH();if(key==='harbor')harborH();if(key==='mine')mineH();if(key==='village')villageH();if(key==='namsan')namsanH();if(key==='park')parkH();if(key==='downtown')downtownH();if(key==='canyon')canyonH();
+ ribbon(-W/2-1.2,W/2+1.2,.04,.04,curKey==='canyon'?(i=>i%6<3?0xb8522a:0xe8c694):(i=>i%6<3?0xdd2a22:0xf2f2f2));
+ ribbon(-W/2,W/2,.07,.07,curKey==='canyon'?(i=>i%24<12?0x5c4637:0x664e3e):(i=>i%24<12?0x34373d:0x3b3e45));
+ ribbon(-.15,.15,.09,.09,curKey==='canyon'?(i=>i%10<5?0xe8c37d:0x5e4839):(i=>i%10<5?0xf5f5f5:0x373a40));
  walls();signs();
  const s0=M.open?30:0;lineAt(s0,0xffffff);if(M.open)lineAt(N-4,0xffe14d);
  const rnd=(a,b)=>a+Math.random()*(b-a),Dm=new THREE.Object3D();
@@ -676,6 +690,7 @@ function build0(key){
  }else if(key==='f1'){buildF1();
  }else if(key==='park'){buildPark();
  }else if(key==='downtown'){buildDowntown();
+ }else if(key==='canyon'){buildCanyon();
  }else{
   const land=(w,d,x,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,30,d),new THREE.MeshLambertMaterial({color:0x6b6f76}));m.position.set(x,-15.3,z);scene.add(m);return m};
   land(1250,1300,-875,50);const mar=land(1120,900,1040,0);mar.material.color.set(0x5b7a3e);
@@ -927,7 +942,6 @@ function buildVillage(){
  ribLim=[t0,t1];const R=W/2+.8;let pv2=null;
  for(let k=0;k<=10;k++){const ph=k/10*Math.PI,x=R*Math.cos(ph),y=5+8.5*Math.sin(ph);if(pv2)ribbon(pv2[0],x,pv2[1],y,i=>i%6<3?0x9a8f80:0x8b8072);pv2=[x,y]}
  ribbon(R,R,0,5,i=>i%6<3?0x9a8f80:0x8b8072);ribbon(-R,-R,0,5,i=>i%6<3?0x9a8f80:0x8b8072);ribLim=null;
- const hm=new THREE.MeshLambertMaterial({color:0x78c25a});for(let i=t0+16;i<=t1-16;i+=18){const p=pts[i],m=new THREE.Mesh(new THREE.SphereGeometry(21,14,9),hm);m.scale.y=.85;m.position.set(p.x,(hy[i]||0)-2,p.z);scene.add(m)}
  const sm=new THREE.MeshLambertMaterial({color:0xb7ab98});
  for(const i of[t0,t1]){const th=D(i),p=pts[i],g=new THREE.Group();g.position.set(p.x,hy[i]||0,p.z);g.rotation.y=-(th+Math.PI/2);
   [-1,1].forEach(s=>{const b=new THREE.Mesh(new THREE.BoxGeometry(3.2,14,4.5),sm);b.position.set(s*(R+1.6),7,0);g.add(b)});
@@ -1279,6 +1293,125 @@ function buildDowntown(){
   const bp=new THREE.Mesh(new THREE.PlaneGeometry(W+4.8,4.2),new THREE.MeshBasicMaterial({map:bn,side:THREE.DoubleSide}));bp.position.set(0,11.6,0);g.add(bp);scene.add(g)}
  lamps(14);
 }
+function canyonPts(){
+ const a=[];pLine(a,-240,-260,260,-260);
+ const east=[[260,-260],[375,-245],[455,-155],[445,-35],[335,25],[265,110],[365,195],[420,290],[315,355],[180,340]];
+ const d1=crSmooth(east,14);for(let k=1;k<d1.length;k++)a.push(d1[k]);
+ pLine(a,180,340,-160,340);
+ const west=[[-160,340],[-300,330],[-425,255],[-455,135],[-360,55],[-435,-55],[-445,-175],[-350,-255],[-240,-260]];
+ const d2=crSmooth(west,14);for(let k=1;k<d2.length-1;k++)a.push(d2[k]);
+ return a;
+}
+function canyonH(){
+ const up0=findIdx(445,-35,Math.round(N*.20),Math.round(N*.42));
+ const up1=findIdx(180,340,up0+30,Math.round(N*.65));
+ const ra=findIdx(80,340,up1+10,up1+100);
+ const gs=findIdx(20,340,ra+8,ra+60);
+ const ge=findIdx(-24,340,gs+8,gs+50);
+ const dn0=findIdx(-140,340,ge+10,ge+100);
+ const t0=findIdx(-455,135,dn0+40,Math.round(N*.86));
+ const dn1=findIdx(-435,-55,t0+30,Math.round(N*.95));
+ const t1=Math.min(dn1-8,t0+75);
+ for(let i=0;i<N;i++){let y=0;
+  if(i>=up0&&i<up1)y=14*ss3(up0,up1,i);
+  else if(i>=up1&&i<ra)y=14;
+  else if(i>=ra&&i<gs)y=14+6.2*(i-ra)/Math.max(1,gs-ra);
+  else if(i>=gs&&i<ge)y=0;
+  else if(i>=ge&&i<dn0)y=13;
+  else if(i>=dn0&&i<dn1)y=13*(1-ss3(dn0,dn1,i));
+  hy[i]=y}
+ gapA=gs;gapB=ge;gaps=[[gs,ge]];LK={up0,up1,ra,gs,ge,dn0,dn1,t0,t1};
+ evs.push([up0-20,'🏜️ 붉은 협곡 오르막길!'],[ra-55,'🤠 무법자 협곡 점프대! 풀 가속으로 날아 넘으세요!'],[t0-25,'🪨 붉은 바위 협곡 터널 돌파!']);
+}
+function buildCanyon(){
+ sunOff=[-120,75,-90];
+ const rnd=(a,b)=>a+Math.random()*(b-a),o3=new THREE.Object3D(),col=new THREE.Color();
+ const{ra,gs,ge,t0,t1}=LK,inTun=i=>i>=t0-8&&i<=t1+8;
+ // 붉은 사막 바닥 텍스처 + 고도 구간 협곡 사면
+ const gt=cv(128,128,g=>{g.fillStyle='#c76b3c';g.fillRect(0,0,128,128);for(let i=0;i<1100;i++){g.fillStyle='hsl('+(16+Math.random()*16)+','+(45+Math.random()*25)+'%,'+(38+Math.random()*20)+'%)';g.fillRect(Math.random()*128,Math.random()*128,2+Math.random()*3,2+Math.random()*2)}});
+ gt.wrapS=gt.wrapT=THREE.RepeatWrapping;gt.repeat.set(220,220);gnd.material.map=gt;gnd.material.color.set(0xffffff);gnd.material.needsUpdate=true;
+ skirts(0xa84f2b,()=>true);
+ // 황금 석양 태양
+ const sun=new THREE.Mesh(new THREE.SphereGeometry(56,20,14),new THREE.MeshBasicMaterial({color:0xffe49c}));sun.position.set(-960,260,-720);scene.add(sun);
+ const sgl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:0xffb85c,transparent:true,opacity:.65,blending:THREE.AdditiveBlending,depthWrite:false}));sgl.scale.set(520,520,1);sgl.position.copy(sun.position);scene.add(sgl);
+ // 협곡 강 (점프대 아래를 가로지르는 청록빛 강)
+ const mid=pts[ix(Math.round((gs+ge)/2))];
+ const rv=new THREE.Mesh(new THREE.PlaneGeometry(58,520),new THREE.MeshPhongMaterial({color:0x2c8ba6,shininess:110,transparent:true,opacity:.9}));rv.rotation.x=-Math.PI/2;rv.position.set(mid.x,.08,mid.z+20);scene.add(rv);
+ const bk=new THREE.Mesh(new THREE.PlaneGeometry(76,520),new THREE.MeshLambertMaterial({color:0xba7c4c}));bk.rotation.x=-Math.PI/2;bk.position.set(mid.x,.03,mid.z+20);scene.add(bk);
+ // 무너진 목조 철교 교각 & 점프 경고판
+ const tm=new THREE.MeshLambertMaterial({color:0x5a3820}),tm2=new THREE.MeshLambertMaterial({color:0x784d2d});
+ for(let i=ra;i<=ge+24;i+=4){if(i>gs&&i<ge)continue;const p=pts[i],th=D(i),h=hy[i]||0;if(h<2)continue;
+  for(const sd of[-1,1]){const off=sd*(W/2-1.5),x=p.x-Math.sin(th)*off,z=p.z+Math.cos(th)*off;
+   const pl=new THREE.Mesh(new THREE.BoxGeometry(1.1,h,1.1),tm);pl.position.set(x,h/2,z);scene.add(pl)}
+  const br=new THREE.Mesh(new THREE.BoxGeometry(1,1,W-2),tm2);br.position.set(p.x,h*.55,p.z);br.rotation.y=-th;scene.add(br)}
+ for(const idx of[gs-1,ge]){const p=pts[idx],th=D(idx),y=hy[idx]||13,dir=idx<ge?1:-1;
+  for(let k=-2;k<=2;k++){const plk=new THREE.Mesh(new THREE.BoxGeometry(4.5,.4,2.8),tm2);plk.position.set(p.x+Math.cos(th)*dir*2.2-Math.sin(th)*(k*3.6),y-.2,p.z+Math.sin(th)*dir*2.2+Math.cos(th)*(k*3.6));plk.rotation.set(0,-th,dir*(.08+Math.abs(k)*.04));scene.add(plk)}}
+ {const p=pts[ix(ra-4)],th=D(ra-4),y=hy[ix(ra-4)]||14,g=new THREE.Group();g.position.set(p.x,y,p.z);g.rotation.y=-(th+Math.PI/2);
+  const jt=cv(256,64,c=>{c.fillStyle='#3b2212';c.fillRect(0,0,256,64);c.strokeStyle='#ffd23a';c.lineWidth=6;c.strokeRect(4,4,248,56);c.fillStyle='#ffd23a';c.font='bold 32px sans-serif';c.textAlign='center';c.fillText('⚠️ CANYON JUMP',128,43)});
+  [-1,1].forEach(s=>{const po=new THREE.Mesh(new THREE.CylinderGeometry(.35,.45,8,8),tm);po.position.set(s*(W/2+1.8),4,0);g.add(po)});
+  const bd=new THREE.Mesh(new THREE.PlaneGeometry(W+3,3),new THREE.MeshBasicMaterial({map:jt,side:THREE.DoubleSide}));bd.position.set(0,8.2,0);g.add(bd);scene.add(g)}
+ // 시작/결승선 서부 목조 아치 게이트
+ {const th=D(0),p=pts[0],g=new THREE.Group();g.position.set(p.x,0,p.z);g.rotation.y=-(th+Math.PI/2);
+  const bn=cv(512,96,c=>{c.fillStyle='#5c381e';c.fillRect(0,0,512,96);c.strokeStyle='#d49b4b';c.lineWidth=7;c.strokeRect(5,5,502,86);c.fillStyle='#ffe29c';c.strokeStyle='#241307';c.lineWidth=8;c.font='bold 52px sans-serif';c.textAlign='center';c.strokeText('OUTLAW CANYON',256,65);c.fillText('OUTLAW CANYON',256,65)});
+  [-1,1].forEach(s=>{const po=new THREE.Mesh(new THREE.CylinderGeometry(.7,.85,12.5,8),tm);po.position.set(s*(W/2+2.4),6.25,0);g.add(po)});
+  const bp=new THREE.Mesh(new THREE.PlaneGeometry(W+5.2,4.2),new THREE.MeshBasicMaterial({map:bn,side:THREE.DoubleSide}));bp.position.set(0,11.6,0);g.add(bp);scene.add(g)}
+ // 서부 무법자 마을 (출발 직선 양옆 살룬·보안관·은행·호텔 + 급수탑)
+ const mkSign=txt=>cv(128,128,g=>{g.fillStyle='#8c5b35';g.fillRect(0,0,128,128);g.strokeStyle='rgba(35,18,8,.35)';g.lineWidth=2;for(let y=0;y<128;y+=12){g.beginPath();g.moveTo(0,y);g.lineTo(128,y);g.stroke()}
+  g.fillStyle='#3b2212';g.fillRect(10,12,108,26);g.fillStyle='#ffd98a';g.font='bold 20px sans-serif';g.textAlign='center';g.fillText(txt,64,31);
+  g.fillStyle='#ffe2a8';g.fillRect(16,52,28,28);g.fillRect(84,52,28,28);g.fillStyle='#2a1609';g.fillRect(50,76,28,52)});
+ const bNames=['SALOON','SHERIFF','BANK','HOTEL','OUTLAW'],bMats=bNames.map(t=>new THREE.MeshLambertMaterial({map:mkSign(t)}));
+ const wPal=[0x8c5b35,0x784928,0xa36e42,0x6b3f22];
+ for(let i=18;i<=182;i+=14){const th=D(i),p=pts[i];
+  for(const sd of[-1,1]){const off=sd*(W/2+13),x=p.x-Math.sin(th)*off,z=p.z+Math.cos(th)*off;
+   const h=rnd(11,16),g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=-th+(sd>0?0:Math.PI);
+   const body=new THREE.Mesh(new THREE.BoxGeometry(16,h,12),bMats[((i/14|0)+(sd>0?0:2))%5]);body.position.y=h/2;g.add(body);
+   const fac=new THREE.Mesh(new THREE.BoxGeometry(16.6,3.4,1.2),new THREE.MeshLambertMaterial({color:wPal[(i/14|0)%4]}));fac.position.set(0,h+1.5,-5.8);g.add(fac);
+   const awning=new THREE.Mesh(new THREE.BoxGeometry(16.4,.4,4.2),tm2);awning.position.set(0,4.6,-7.8);awning.rotation.x=.18;g.add(awning);
+   scene.add(g)}}
+ // 급수탑
+ {const wx=-115,wz=-205,g=new THREE.Group();g.position.set(wx,0,wz);
+  [[-3.2,-3.2],[3.2,-3.2],[-3.2,3.2],[3.2,3.2]].forEach(([a,b])=>{const lg=new THREE.Mesh(new THREE.CylinderGeometry(.45,.6,18,6),tm);lg.position.set(a,9,b);g.add(lg)});
+  const tk=new THREE.Mesh(new THREE.CylinderGeometry(6.2,6.2,9,16),tm2);tk.position.y=22.5;g.add(tk);
+  const rf=new THREE.Mesh(new THREE.ConeGeometry(7.2,5,16),tm);rf.position.y=29.5;g.add(rf);scene.add(g)}
+ // 붉은 바위 협곡 터널 + 입구 광산 목재 프레임
+ archTunnel(t0,t1,0x9e4726,0xb85832);
+ for(const idx of[t0,t1]){const th=D(idx),p=pts[idx],y=hy[idx]||0,g=new THREE.Group();g.position.set(p.x,y,p.z);g.rotation.y=-(th+Math.PI/2);
+  [-1,1].forEach(s=>{const po=new THREE.Mesh(new THREE.BoxGeometry(2.2,14,2.8),tm);po.position.set(s*(W/2+1.6),7,0);g.add(po)});
+  const bm=new THREE.Mesh(new THREE.BoxGeometry(W+6,2.8,3.2),tm2);bm.position.set(0,14.5,0);g.add(bm);scene.add(g)}
+ // 모뉴먼트 밸리 스타일 다층 평탄 절벽(메사/뷰트)
+ const mCols=[0xb54c28,0xcc6a38,0x8f371d,0xd98348];
+ for(let k=0,t=0;k<20&&t<450;t++){const x=rnd(-650,650),z=rnd(-520,560),r=rnd(26,64);
+  if(minDist(x,z)<W/2+r+14||Math.abs(x-mid.x)<r+38&&z>110)continue;k++;
+  const h1=rnd(18,36),h2=rnd(16,38),h3=rnd(10,24),g=new THREE.Group();g.position.set(x,0,z);
+  const t1m=new THREE.Mesh(new THREE.CylinderGeometry(r*.82,r*1.1,h1,9),new THREE.MeshLambertMaterial({color:mCols[k%4]}));t1m.position.y=h1/2;g.add(t1m);
+  const t2m=new THREE.Mesh(new THREE.CylinderGeometry(r*.62,r*.78,h2,9),new THREE.MeshLambertMaterial({color:mCols[(k+1)%4]}));t2m.position.y=h1+h2/2;g.add(t2m);
+  const t3m=new THREE.Mesh(new THREE.CylinderGeometry(r*.48,r*.55,h3,8),new THREE.MeshLambertMaterial({color:mCols[(k+2)%4]}));t3m.position.y=h1+h2+h3/2;g.add(t3m);
+  g.rotation.y=Math.random()*TAU;scene.add(g)}
+ // 사구아로 선인장 220그루 (본체 + 양팔)
+ const cMat=new THREE.MeshLambertMaterial({color:0x3f7d38}),nCx=220;
+ const cTr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.55,.7,7,7),cMat,nCx),cA1=new THREE.InstancedMesh(new THREE.CylinderGeometry(.35,.4,3.2,6),cMat,nCx),cA2=new THREE.InstancedMesh(new THREE.CylinderGeometry(.35,.4,2.8,6),cMat,nCx);let kcx=0;
+ for(let t=0;t<900&&kcx<nCx;t++){const x=rnd(-680,680),z=rnd(-540,560);if(minDist(x,z)<W/2+10||(Math.abs(x-mid.x)<40&&z>110))continue;
+  const s2=rnd(.75,1.6),ry=Math.random()*TAU,ca=Math.cos(ry),sa=Math.sin(ry);
+  o3.rotation.set(0,ry,0);o3.scale.set(s2,s2,s2);o3.position.set(x,3.5*s2,z);o3.updateMatrix();cTr.setMatrixAt(kcx,o3.matrix);
+  o3.rotation.set(0,ry,-.22);o3.position.set(x+ca*1.2*s2,4.4*s2,z-sa*1.2*s2);o3.updateMatrix();cA1.setMatrixAt(kcx,o3.matrix);
+  o3.rotation.set(0,ry,.25);o3.position.set(x-ca*1.1*s2,3.4*s2,z+sa*1.1*s2);o3.updateMatrix();cA2.setMatrixAt(kcx,o3.matrix);kcx++}
+ cTr.count=cA1.count=cA2.count=kcx;scene.add(cTr,cA1,cA2);
+ // 사막 붉은 바위 + 회전초(tumbleweed)
+ const bld=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(2.6,0),new THREE.MeshLambertMaterial({color:0xffffff}),140);let kbl=0;
+ for(let t=0;t<500&&kbl<140;t++){const x=rnd(-640,640),z=rnd(-500,520);if(minDist(x,z)<W/2+6)continue;
+  const s2=rnd(.6,2.3);o3.rotation.set(Math.random()*3,Math.random()*3,0);o3.scale.set(s2,s2*.7,s2);o3.position.set(x,.8*s2,z);o3.updateMatrix();bld.setMatrixAt(kbl,o3.matrix);col.setHex(mCols[kbl%4]);bld.setColorAt(kbl,col);kbl++}
+ bld.count=kbl;scene.add(bld);
+ const twMat=new THREE.MeshLambertMaterial({color:0x9c7240,wireframe:true});
+ for(let k=0;k<14;k++){const i=Math.floor(Math.random()*N);if(inTun(i)||inGap(i))continue;const th=D(i),p=pts[i],off=(k%2?1:-1)*(W/2+rnd(4,16));
+  const tw=new THREE.Mesh(new THREE.IcosahedronGeometry(rnd(1.1,2.0),1),twMat);tw.position.set(p.x-Math.sin(th)*off,(hy[i]||0)+1.6,p.z+Math.cos(th)*off);scene.add(tw);spin.push(tw)}
+ // 먼 협곡 외곽 산맥
+ for(let k=0;k<14;k++){const a=k/14*TAU,h=rnd(150,280),m=new THREE.Mesh(new THREE.CylinderGeometry(rnd(90,150),rnd(200,290),h,7),new THREE.MeshLambertMaterial({color:k%2?0xb8623c:0xa35132}));m.position.set(Math.cos(a)*1120,h/2-6,60+Math.sin(a)*1120);scene.add(m)}
+ // 서부 나무 랜턴 가로등
+ const lp=new THREE.InstancedMesh(new THREE.CylinderGeometry(.16,.2,6.5,6),tm,Math.ceil(N/20)*2),lh=new THREE.InstancedMesh(new THREE.BoxGeometry(.8,1.1,.8),new THREE.MeshBasicMaterial({color:0xffcf70}),Math.ceil(N/20)*2),gl=[];let kl=0;
+ for(let i=0;i<N;i+=20){if(inGap(i)||inTun(i))continue;for(const sd of[-1,1]){const p=pts[i],th=D(i),off=sd*(W/2+2),x=p.x-Math.sin(th)*off,z=p.z+Math.cos(th)*off,y=hy[i]||0;
+  o3.rotation.set(0,0,0);o3.scale.set(1,1,1);o3.position.set(x,y+3.25,z);o3.updateMatrix();lp.setMatrixAt(kl,o3.matrix);o3.position.set(x,y+6.8,z);o3.updateMatrix();lh.setMatrixAt(kl,o3.matrix);gl.push(x,y+6.8,z);kl++}}
+ lp.count=lh.count=kl;scene.add(lp,lh);if(gl.length)glowPts(gl,16,0xffb85c);
+}
 function meteors(){
  const rnd=(a,b)=>a+Math.random()*(b-a),mm=new THREE.MeshLambertMaterial({color:0x7a5f4a,emissive:0x2a1204}),mm2=new THREE.MeshLambertMaterial({color:0x5d6068,emissive:0x101216});
  const iA=Math.round(N*.6),iB=Math.round(N*.76);let k=0;
@@ -1433,10 +1566,51 @@ function botInp(b){
  st2=Math.max(-1,Math.min(1,st2));
  return{st:st2,w:spd<vt,s:spd>vt+4,sp:P.dr>0&&Math.abs(cN)>P.dr*3&&spd>6&&Math.abs(st2)>.3&&Math.abs(diff)<.5};
 }
+let hitSfxT=0;
 function collide(){
- for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){const a=cars[i],b=cars[j],dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
-  if(d<2.4&&d>.01&&Math.abs(a.y-b.y)<4&&!a.ride&&!b.ride){const nx=dx/d,nz=dz/d,wa=a.remote?0:1,wb=b.remote?0:1,sw=wa+wb;if(!sw)continue;const ov=(2.4-d),f=2/sw;a.x-=nx*ov*wa/sw;a.z-=nz*ov*wa/sw;b.x+=nx*ov*wb/sw;b.z+=nz*ov*wb/sw;
-   const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*nz;if(rel<0){const k=rel*.7;a.vx+=k*nx*f*wa;a.vy+=k*nz*f*wa;b.vx-=k*nx*f*wb;b.vy-=k*nz*f*wb}}}
+ const HL=2.22,HW=1.06;
+ for(let pass=0;pass<2;pass++){
+  for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){
+   const a=cars[i],b=cars[j];
+   if(a.ride||b.ride||a.cut||b.cut||Math.abs(a.y-b.y)>=3.4)continue;
+   const dx=b.x-a.x,dz=b.z-a.z;
+   if(dx*dx+dz*dz>28)continue;
+   const ac=Math.cos(a.a),as=Math.sin(a.a),bc=Math.cos(b.a),bs=Math.sin(b.a);
+   const axes=[[ac,as],[-as,ac],[bc,bs],[-bs,bc]];
+   let minOv=1e9,nx=1,nz=0,hit=true;
+   for(let k=0;k<4;k++){
+    const ux=axes[k][0],uz=axes[k][1];
+    const ra=HL*Math.abs(ac*ux+as*uz)+HW*Math.abs(-as*ux+ac*uz);
+    const rb=HL*Math.abs(bc*ux+bs*uz)+HW*Math.abs(-bs*ux+bc*uz);
+    const ov=ra+rb-Math.abs(dx*ux+dz*uz);
+    if(ov<=0){hit=false;break}
+    if(ov<minOv){minOv=ov;nx=ux;nz=uz}
+   }
+   if(!hit)continue;
+   if(dx*nx+dz*nz<0){nx=-nx;nz=-nz}
+   const wa=a.remote?0:1,wb=b.remote?0:1,sw=wa+wb;
+   if(!sw)continue;
+   const sep=minOv,f=2/sw;
+   a.x-=nx*sep*wa/sw;a.z-=nz*sep*wa/sw;
+   b.x+=nx*sep*wb/sw;b.z+=nz*sep*wb/sw;
+   for(const c of[a,b]){
+    if(c.remote)continue;
+    const r=near(c,c.x,c.z),al=((r.br?BR.W:W)/2)-.9;
+    if(r.d>al&&r.d>.001){const ov=r.d-al;c.x-=(c.x-r.cx)/r.d*ov;c.z-=(c.z-r.cz)/r.d*ov}
+   }
+   const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*nz;
+   if(rel<0){
+    const imp=rel*.72;
+    a.vx+=imp*nx*f*wa;a.vy+=imp*nz*f*wa;
+    b.vx-=imp*nx*f*wb;b.vy-=imp*nz*f*wb;
+    if(pass===0){
+     a.hits++;b.hits++;
+     if(rel<-2.0){a.ramp*=.93;b.ramp*=.93}
+     if((a.pl||b.pl)&&rel<-.8&&performance.now()-hitSfxT>140){hitSfxT=performance.now();tn(135,58,.08,'sawtooth',.12)}
+    }
+   }
+  }
+ }
 }
 
 /* ===== 진행 ===== */
@@ -1472,7 +1646,7 @@ addEventListener('keydown',e=>{
  key[e.code]=true;
  if(e.code==='KeyQ'&&state!=='menu')view=(view+1)%3;
  if(e.code==='KeyR'){if(state==='done')reset();else if(state==='race')respawn()}
- if(e.code==='Escape'){if(editing)exitEdit();else if(!$('net').classList.contains('hide'))closeNet();else if(!$('quest').classList.contains('hide'))closeQuest();else if(!$('lic').classList.contains('hide'))closeLic();else if(!$('settings').classList.contains('hide'))closeSettings();else if(inShop)closeShop();else if(shopOpen){}else if(state==='menu')showLobby();else toMenu()}
+ if(e.code==='Escape'){if(editing)exitEdit();else if(!$('net').classList.contains('hide'))closeNet();else if(!$('news').classList.contains('hide'))closeNews();else if(!$('quest').classList.contains('hide'))closeQuest();else if(!$('lic').classList.contains('hide'))closeLic();else if(!$('settings').classList.contains('hide'))closeSettings();else if(inShop)closeShop();else if(shopOpen){}else if(state==='menu')showLobby();else toMenu()}
 });
 addEventListener('keyup',e=>key[e.code]=false);addEventListener('blur',()=>{for(const k in key)key[k]=false;for(const k in tkey)tkey[k]=0});
 function toMenu(){state='menu';licTest=null;touchVis(false);shopOpen=false;inShop=false;$('lobby').classList.add('hide');$('shop').classList.add('hide');build(mapKey);cars=[];player=null;$('menu').classList.remove('hide');$('end').classList.add('hide');$('hud').classList.add('hide')}
@@ -1481,7 +1655,7 @@ function startAudio(){if(actx)return;try{actx=new AudioContext();osc=actx.create
 function mk(box,list,cb,init){list.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;if(k===init)b.className='on';b.onclick=()=>{[...box.children].forEach(x=>x.className='');b.className='on';cb(k)};box.appendChild(b)})}
 mk($('maps'),Object.entries(MAPS).map(([k,v])=>[k,v.n]),k=>{mapKey=k;build(k)},mapKey);
 mk($('modes'),[['time','⏱️ 타임어택'],['vs','🤖 봇 1대1'],['race8','🏁 봇 8인 레이스'],['pro10','🔥 고수봇 10인 경쟁'],['race20','🚢 20인 대규모 레이스 (부두)']],k=>mode=k,mode);
-$('goSelect').onclick=toSelect;$('goSet').onclick=openSettings;$('goNet').onclick=openNet;$('netClose').onclick=closeNet;$('goQuest').onclick=openQuest;$('qClose').onclick=closeQuest;$('goLic').onclick=openLic;$('licClose').onclick=closeLic;$('setClose').onclick=closeSettings;$('optShadow').onclick=()=>toggleOpt('shadow');$('optAuto').onclick=()=>toggleOpt('auto');$('optIntro').onclick=()=>toggleOpt('skipIntro');
+$('goSelect').onclick=toSelect;$('goSet').onclick=openSettings;$('goNet').onclick=openNet;$('netClose').onclick=closeNet;$('goNews').onclick=openNews;$('newsClose').onclick=closeNews;$('goQuest').onclick=openQuest;$('qClose').onclick=closeQuest;$('goLic').onclick=openLic;$('licClose').onclick=closeLic;$('setClose').onclick=closeSettings;$('goPortal').onclick=()=>window.open('https://koccer95-oss.github.io/birds.games/','_blank','noopener,noreferrer');$('optShadow').onclick=()=>toggleOpt('shadow');$('optAuto').onclick=()=>toggleOpt('auto');$('optIntro').onclick=()=>toggleOpt('skipIntro');
 [['qAuto','auto'],['qHigh','high'],['qMid','mid'],['qLow','low']].forEach(([id,v])=>{$(id).onclick=()=>{save.opt.quality=v;if(v==='auto')Qa=COARSE?1:0;persist();applyQuality();renderSettings()}});
 $('optDev').onclick=()=>{save.device=save.device==='mobile'?'pc':'mobile';persist();applyDevice();renderSettings()};
 $('mobSize').oninput=e=>{save.mob.size=+e.target.value;persist();applyTouchLayout();renderSettings()};$('mobOp').oninput=e=>{save.mob.op=+e.target.value;persist();applyTouchLayout();renderSettings()};
@@ -1536,7 +1710,7 @@ function loop(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;if((qT+=dt)>1){qT=0;qTick()}
  if(state!=='menu'&&!shopOpen){if(fpsWarm>0)fpsWarm-=dt;else{fpsT+=dt;fpsN++;if(fpsT>=2.5){const f=fpsN/fpsT;fpsT=fpsN=0;if((save.opt.quality||'auto')==='auto'&&f<38&&Qa<3){Qa++;applyQuality();toast('📉 프레임이 낮아 그래픽을 자동으로 낮췄어요 (단계 '+Qa+')')}}}}
  if(shopOpen){lobT+=dt;if(inShop){camera.position.set(3.8,2.8,9.2);camera.lookAt(-1.7,1.1,0)}else{camera.position.set(Math.sin(lobT*.22)*2.8,3.3,11.4);camera.lookAt(0,1.3,0)}camera.updateMatrixWorld(true);if(pcar){pcar.rotation.y+=dt*(inShop?.6:.28);if(pcar.userData.neon)pcar.userData.neon.color.setHSL((lobT*.25)%1,1,.55);pcar.userData.sp.forEach(q=>q.rotation.x+=dt*2)}renderer.render(garage,camera);requestAnimationFrame(loop);return}
- if(state==='menu'){dash.visible=false;orb+=dt*.15;const R=({golden:600,space:1000,london:760,harbor:900,mine:320,village:620,namsan:1000,f1:700,park:760,downtown:800})[mapKey]||230;camera.position.set(Math.sin(orb)*R,({golden:160,space:420,london:300,harbor:380,mine:110,village:230,namsan:450,f1:260,park:240,downtown:330})[mapKey]||80,Math.cos(orb)*R);camera.lookAt(0,0,0)}
+ if(state==='menu'){dash.visible=false;orb+=dt*.15;const R=({golden:600,space:1000,london:760,harbor:900,mine:320,village:620,namsan:1000,f1:700,park:760,downtown:800,canyon:820})[mapKey]||230;camera.position.set(Math.sin(orb)*R,({golden:160,space:420,london:300,harbor:380,mine:110,village:230,namsan:450,f1:260,park:240,downtown:330,canyon:300})[mapKey]||80,Math.cos(orb)*R);camera.lookAt(0,0,0)}
  else{
   acc+=dt;let n=0;while(acc>=DT&&n++<5){tick();acc-=DT}if(acc>DT)acc=DT;ALPHA=Math.min(1,acc/DT);
   sync(dt);updateCam(dt);if(hl&&player){hl.position.set(player.rx,player.ry+1.6,player.rz);hl.target.position.set(player.rx+Math.cos(player.ra)*45,player.ry+.4,player.rz+Math.sin(player.ra)*45)}
